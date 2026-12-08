@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prácticas de Lógica Matemática</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuentes: Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ocultar barra de desplazamiento en pestañas móviles manteniendo el scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Colores básicos para resaltado de sintaxis JS */
+    .tok-kw { color: #c084fc; font-weight: 500; }   /* Palabras clave */
+    .tok-str { color: #86efac; }                    /* Cadenas */
+    .tok-num { color: #fdba74; }                    /* Números */
+    .tok-com { color: #64748b; font-style: italic; }/* Comentarios */
+    .tok-fn { color: #60a5fa; }                     /* Funciones */
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Encabezado principal -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Prácticas de Lógica Matemática</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Ejercicios interactivos y código fuente en Python 3</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          6 Ejercicios Activos
+        </span>
+      </div>
+    </div>
+
+    <!-- Navegación móvil (pestañas desplazables) -->
+    <nav id="mobile-nav" class="lg:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 overflow-x-auto no-scrollbar flex gap-2" aria-label="Ejercicios">
+      <!-- Se genera dinámicamente -->
+    </nav>
+  </header>
+
+  <!-- Contenedor principal -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+    <!-- Menú lateral (escritorio) -->
+    <aside class="hidden lg:block w-72 shrink-0">
+      <div class="sticky top-24 space-y-2">
+        <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Lista de Prácticas</p>
+        <nav id="desktop-nav" class="space-y-1.5" aria-label="Menú de ejercicios">
+          <!-- Se genera dinámicamente -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Área de contenido del ejercicio activo -->
+    <main class="flex-1 min-w-0 space-y-6">
+
+      <!-- Tarjeta principal del ejercicio -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Cabecera del ejercicio -->
+        <div class="p-5 sm:p-6 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <span id="ex-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-700">
+              Ejercicio 1 de 6
+            </span>
+            <!-- Pestañas internas: Probar / Código Python -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+              <button id="tab-btn-demo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+                Probar
+              </button>
+              <button id="tab-btn-code" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                Código Python
+              </button>
+            </div>
+          </div>
+          <h2 id="ex-title" class="text-xl sm:text-2xl font-bold text-slate-900"></h2>
+          <p id="ex-desc" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <!-- Panel 1: Zona Interactiva -->
+        <div id="panel-demo" class="p-5 sm:p-6">
+          <!-- Contenido dinámico del ejercicio -->
+        </div>
+
+        <!-- Panel 2: Código Fuente Python -->
+        <div id="panel-code" class="hidden p-5 sm:p-6 bg-slate-950 text-slate-100">
+          <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span id="code-filename" class="ml-2 text-xs font-mono text-slate-400">ejercicio.py</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Python 3</span>
+            </div>
+            <button id="btn-copy-code" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-label">Copiar código</span>
+            </button>
+          </div>
+          <pre class="overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"><code id="code-content"></code></pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Prácticas de Lógica Matemática · Python 3</p>
+      <p>6 ejercicios interactivos</p>
+    </div>
+  </footer>
+
+  <!-- Lógica de la aplicación y los 6 algoritmos -->
+  <script>
+    /* =========================================================================
+       1. ALGORITMOS PRINCIPALES (Lógica pura de los 6 ejercicios)
+       ========================================================================= */
+
+    // Ejercicio 1: Ordenar matriz sin usar .sort() (Método Burbuja)
+    function ordenarMatriz(lista, orden) {
+      const arr = [...lista];
+      const n = arr.length;
+
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - 1 - i; j++) {
+          const condicion = orden === "Asc"
+            ? arr[j] > arr[j + 1]
+            : arr[j] < arr[j + 1];
+
+          if (condicion) {
+            let temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+          }
+        }
+      }
+      return arr;
+    }
+
+    // Ejercicio 2: Marco rectangular de asteriscos
+    function generarMarco(texto) {
+      const palabras = texto.trim().split(/\s+/).filter(p => p.length > 0);
+      if (palabras.length === 0) return "****\n*  *\n****";
+
+      let maxLongitud = 0;
+      for (const palabra of palabras) {
+        if (palabra.length > maxLongitud) maxLongitud = palabra.length;
+      }
+
+      const borde = "*".repeat(maxLongitud + 4);
+      const lineas = [borde];
+
+      for (const palabra of palabras) {
+        const espacios = " ".repeat(maxLongitud - palabra.length);
+        lineas.push(`* ${palabra}${espacios} *`);
+      }
+
+      lineas.push(borde);
+      return lineas.join("\n");
+    }
+
+    // Ejercicio 3: Próximos 30 años bisiestos
+    function obtenerProximosBisiestos(anio) {
+      const resultado = [];
+      for (let a = anio + 1; resultado.length < 30; a++) {
+        if ((a % 4 === 0 && a % 100 !== 0) || a % 400 === 0) resultado.push(a);
+      }
+      return resultado;
+    }
+
+    // Ejercicio 4: Segundo número más grande sin ordenar
+    function segundoMasGrande(lista) {
+      let mayor = -Infinity;
+      let segundo = -Infinity;
+
+      for (const num of lista) {
+        if (num > mayor) {
+          segundo = mayor;
+          mayor = num;
+        } else if (num > segundo && num !== mayor) {
+          segundo = num;
+        }
+      }
+
+      return {
+        mayor: mayor === -Infinity ? null : mayor,
+        segundo: segundo === -Infinity ? null : segundo
+      };
+    }
+
+    // Ejercicio 5: Ciclo sexagenario del zodíaco chino (Base: 1984 = Madera Rata)
+    function zodiacoChino(anio) {
+      const elementos = ["madera", "fuego", "tierra", "metal", "agua"];
+      const animales = [
+        "rata", "buey", "tigre", "conejo", "dragón", "serpiente",
+        "caballo", "oveja", "mono", "gallo", "perro", "cerdo"
+      ];
+
+      const diff = anio - 1984;
+      const indiceElemento = ((Math.floor(diff / 2) % 5) + 5) % 5;
+      const indiceAnimal = ((diff % 12) + 12) % 12;
+
+      return {
+        anio,
+        elemento: elementos[indiceElemento],
+        animal: animales[indiceAnimal],
+        indiceElemento,
+        indiceAnimal
+      };
+    }
+
+    // Ejercicio 6: Números faltantes en array ordenado y sin repetidos
+    function numerosFaltantes(arr) {
+      if (!Array.isArray(arr) || arr.length === 0) {
+        throw new Error("La entrada debe ser un array no vacío.");
+      }
+
+      for (let i = 0; i < arr.length; i++) {
+        if (!Number.isInteger(arr[i])) {
+          throw new Error(`El valor "${arr[i]}" no es un número entero válido.`);
+        }
+        if (i > 0 && arr[i] <= arr[i - 1]) {
+          throw new Error("El array debe estar ordenado de menor a mayor y sin elementos repetidos.");
+        }
+      }
+
+      const faltantes = [];
+      for (let i = 0; i < arr.length - 1; i++) {
+        for (let num = arr[i] + 1; num < arr[i + 1]; num++) {
+          faltantes.push(num);
+        }
+      }
+
+      return faltantes;
+    }
+
+    /* =========================================================================
+       2. CATÁLOGO DE EJERCICIOS (Metadatos y Código Fuente en Python)
+       ========================================================================= */
+
+    const EJERCICIOS = [
+      {
+        id: 1,
+        shortTitle: "Ordenar Matriz",
+        title: "Ordenar Matriz (Método Burbuja)",
+        filename: "01_ordenar_matriz.py",
+        desc: "Ordena una matriz de números de forma ascendente ('Asc') o descendente ('Desc') comparando e intercambiando elementos adyacentes, sin utilizar sort() ni sorted().",
+        code: `def ordenar_matriz(lista, orden="Asc"):
+    arr = lista.copy()  # Copia para no modificar la lista original
+    n = len(arr)
+
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            condicion = arr[j] > arr[j + 1] if orden == "Asc" else arr[j] < arr[j + 1]
+            if condicion:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+    return arr
+
+# Ejemplos de uso:
+print(ordenar_matriz([8, 2, 9, 4, 6], "Asc"))   # [2, 4, 6, 8, 9]
+print(ordenar_matriz([8, 2, 9, 4, 6], "Desc"))  # [9, 8, 6, 4, 2]`
+      },
+      {
+        id: 2,
+        shortTitle: "Marco de Asteriscos",
+        title: "Marco Rectangular de Asteriscos",
+        filename: "02_marco_asteriscos.py",
+        desc: "Recibe un texto y muestra cada palabra en una línea independiente, rodeada por un marco rectangular de asteriscos ajustado a la palabra más larga.",
+        code: `def dibujar_marco(texto):
+    palabras = texto.split()
+    if not palabras:
+        print("****\\n*  *\\n****")
+        return
+
+    max_len = max(len(p) for p in palabras)
+    borde = "*" * (max_len + 4)
+
+    print(borde)
+    for palabra in palabras:
+        espacios = " " * (max_len - len(palabra))
+        print(f"* {palabra}{espacios} *")
+    print(borde)
+
+# Ejemplo de uso:
+dibujar_marco("¿Qué te parece el reto?")`
+      },
+      {
+        id: 3,
+        shortTitle: "30 Años Bisiestos",
+        title: "Próximos 30 Años Bisiestos",
+        filename: "03_anos_bisiestos.py",
+        desc: "Calcula e imprime los 30 años bisiestos siguientes a un año dado utilizando la menor cantidad de líneas posible. Un año es bisiesto si es divisible por 4 y no por 100, o si es divisible por 400.",
+        code: `def proximos_bisiestos(anio):
+    encontrados, actual = 0, anio + 1
+    while encontrados < 30:
+        if (actual % 4 == 0 and actual % 100 != 0) or actual % 400 == 0:
+            encontrados += 1
+            print(f"{encontrados}. {actual}")
+        actual += 1
+
+# Ejemplo de uso:
+proximos_bisiestos(2024)`
+      },
+      {
+        id: 4,
+        shortTitle: "Segundo Más Grande",
+        title: "Segundo Número Más Grande",
+        filename: "04_segundo_mas_grande.py",
+        desc: "Encuentra el segundo valor más grande dentro de un listado de números en un solo recorrido O(n), sin ordenar la lista y descartando duplicados del valor máximo.",
+        code: `def segundo_mas_grande(lista):
+    mayor = float("-inf")
+    segundo = float("-inf")
+
+    for num in lista:
+        if num > mayor:
+            segundo = mayor
+            mayor = num
+        elif num > segundo and num != mayor:
+            segundo = num
+
+    return None if segundo == float("-inf") else segundo
+
+# Ejemplo de uso:
+print(segundo_mas_grande([10, 5, 20, 20, 8]))  # 10`
+      },
+      {
+        id: 5,
+        shortTitle: "Zodíaco Chino",
+        title: "Ciclo Sexagenario del Zodíaco Chino",
+        filename: "05_zodiaco_chino.py",
+        desc: "Determina el elemento y el animal correspondiente a cualquier año usando aritmética modular a partir del ciclo iniciado en 1984 (Madera Rata). Cada elemento se repite dos años seguidos.",
+        code: `def zodiaco_chino(anio):
+    elementos = ["madera", "fuego", "tierra", "metal", "agua"]
+    animales = [
+        "rata", "buey", "tigre", "conejo", "dragón", "serpiente",
+        "caballo", "oveja", "mono", "gallo", "perro", "cerdo"
+    ]
+
+    diff = anio - 1984
+    elemento = elementos[(diff // 2) % 5]
+    animal = animales[diff % 12]
+
+    return f"{anio}: {elemento} {animal}"
+
+# Ejemplos de uso:
+print(zodiaco_chino(1984))  # 1984: madera rata
+print(zodiaco_chino(2024))  # 2024: madera dragón
+print(zodiaco_chino(1983))  # 1983: agua cerdo`
+      },
+      {
+        id: 6,
+        shortTitle: "Números Faltantes",
+        title: "Números Faltantes en Array Ordenado",
+        filename: "06_numeros_faltantes.py",
+        desc: "Dado un array de enteros estrictamente ordenado de menor a mayor y sin repetidos, calcula todos los enteros faltantes entre el menor y el mayor. Lanza un ValueError si la entrada no cumple las reglas.",
+        code: `def numeros_faltantes(arr):
+    if not isinstance(arr, list) or len(arr) == 0:
+        raise ValueError("La entrada debe ser una lista no vacía.")
+
+    for i, val in enumerate(arr):
+        if not isinstance(val, int) or isinstance(val, bool):
+            raise ValueError("Todos los elementos deben ser números enteros.")
+        if i > 0 and val <= arr[i - 1]:
+            raise ValueError("La lista debe estar ordenada de menor a mayor y sin repetidos.")
+
+    faltantes = []
+    for i in range(len(arr) - 1):
+        for num in range(arr[i] + 1, arr[i + 1]):
+            faltantes.append(num)
+
+    return faltantes
+
+# Ejemplo de uso:
+print(numeros_faltantes([1, 3, 5, 9]))  # [2, 4, 6, 7, 8]`
+      }
+    ];
+
+    /* =========================================================================
+       3. ESTADO DE LA INTERFAZ Y UTILIDADES
+       ========================================================================= */
+
+    let estado = {
+      ejercicioActivo: 1,
+      vistaActiva: "demo", // "demo" | "code"
+      // Valores persistentes de cada ejercicio
+      ex1Input: "8, 2, 9, 4, 6",
+      ex1Orden: "Asc",
+      ex2Input: "¿Qué te parece el reto?",
+      ex3Input: "2024",
+      ex4Input: "10, 5, 20, 20, 8",
+      ex5Input: "2024",
+      ex6Input: "1, 3, 5, 9"
+    };
+
+    // Escapar HTML para seguridad
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Resaltado de sintaxis básico para Python
+    function resaltarPython(codigo) {
+      let html = escapeHtml(codigo);
+      // Comentarios de línea (# ...)
+      html = html.replace(/(#[^\n]*)/g, '<span class="tok-com">$1</span>');
+      // Cadenas con comillas dobles (incluyendo f-strings)
+      html = html.replace(/(f?&quot;[^&]*?&quot;)/g, '<span class="tok-str">$1</span>');
+      // Palabras clave de Python
+      const keywords = /\b(def|for|in|if|elif|else|while|return|raise|and|or|not|None|True|False)\b/g;
+      html = html.replace(keywords, '<span class="tok-kw">$1</span>');
+      // Funciones y tipos integrados comunes
+      const builtins = /\b(print|len|range|max|float|int|bool|list|isinstance|enumerate|ValueError)\b/g;
+      html = html.replace(builtins, '<span class="tok-fn">$1</span>');
+      // Números
+      html = html.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+      return html;
+    }
+
+    // Copiar texto al portapapeles usando document.execCommand('copy')
+    function copiarAlPortapapeles(texto) {
+      const textarea = document.createElement("textarea");
+      textarea.value = texto;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Silencioso si falla en algún entorno restringido
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Parsear lista de números separados por comas
+    function parsearListaNumeros(texto) {
+      const partes = texto.split(",").map(s => s.trim()).filter(s => s !== "");
+      if (partes.length === 0) return { valido: false, error: "Ingresa al menos un número separado por comas.", numeros: [] };
+      const numeros = [];
+      for (const p of partes) {
+        const n = Number(p);
+        if (Number.isNaN(n) || !Number.isFinite(n)) {
+          return { valido: false, error: `"${p}" no es un número válido.`, numeros: [] };
+        }
+        numeros.push(n);
+      }
+      return { valido: true, error: null, numeros };
+    }
+
+    /* =========================================================================
+       4. RENDERIZADO DE NAVEGACIÓN Y VISTAS
+       ========================================================================= */
+
+    function renderNavegacion() {
+      const desktopNav = document.getElementById("desktop-nav");
+      const mobileNav = document.getElementById("mobile-nav");
+
+      desktopNav.innerHTML = EJERCICIOS.map(ex => {
+        const activo = ex.id === estado.ejercicioActivo;
+        return `
+          <button type="button" onclick="seleccionarEjercicio(${ex.id})"
+            class="w-full text-left px-3.5 py-3 rounded-xl flex items-center gap-3 transition-all text-sm font-medium ${
+              activo
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm"
+            }">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+              activo ? "bg-indigo-500 text-white" : "bg-slate-200/80 text-slate-600"
+            }">${ex.id}</span>
+            <span class="truncate">${ex.shortTitle}</span>
+          </button>
+        `;
+      }).join("");
+
+      mobileNav.innerHTML = EJERCICIOS.map(ex => {
+        const activo = ex.id === estado.ejercicioActivo;
+        return `
+          <button type="button" onclick="seleccionarEjercicio(${ex.id})"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              activo
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "bg-white text-slate-600 border border-slate-200"
+            }">
+            <span>${ex.id}.</span>
+            <span>${ex.shortTitle}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function seleccionarEjercicio(id) {
+      estado.ejercicioActivo = id;
+      renderNavegacion();
+      renderEjercicioActivo();
+    }
+
+    function cambiarVista(vista) {
+      estado.vistaActiva = vista;
+      const panelDemo = document.getElementById("panel-demo");
+      const panelCode = document.getElementById("panel-code");
+      const btnDemo = document.getElementById("tab-btn-demo");
+      const btnCode = document.getElementById("tab-btn-code");
+
+      if (vista === "demo") {
+        panelDemo.classList.remove("hidden");
+        panelCode.classList.add("hidden");
+        btnDemo.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm";
+        btnCode.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        panelDemo.classList.add("hidden");
+        panelCode.classList.remove("hidden");
+        btnCode.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm";
+        btnDemo.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    function renderEjercicioActivo() {
+      const ex = EJERCICIOS.find(e => e.id === estado.ejercicioActivo);
+      document.getElementById("ex-badge").textContent = `Ejercicio ${ex.id} de 6`;
+      document.getElementById("ex-title").textContent = ex.title;
+      document.getElementById("ex-desc").textContent = ex.desc;
+      document.getElementById("code-filename").textContent = ex.filename;
+      document.getElementById("code-content").innerHTML = resaltarPython(ex.code);
+
+      const panelDemo = document.getElementById("panel-demo");
+
+      switch (ex.id) {
+        case 1: renderEx1(panelDemo); break;
+        case 2: renderEx2(panelDemo); break;
+        case 3: renderEx3(panelDemo); break;
+        case 4: renderEx4(panelDemo); break;
+        case 5: renderEx5(panelDemo); break;
+        case 6: renderEx6(panelDemo); break;
+      }
+    }
+
+    /* =========================================================================
+       5. INTERFACES INTERACTIVAS DE CADA EJERCICIO
+       ========================================================================= */
+
+    // --- EJERCICIO 1: ORDENAR MATRIZ ---
+    function renderEx1(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label for="ex1-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Lista de números (separados por comas)
+              </label>
+              <input id="ex1-input" type="text" value="${escapeHtml(estado.ex1Input)}"
+                placeholder="Ej: 8, 2, 9, 4, 6"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-sm transition" />
+            </div>
+            <div>
+              <span class="block text-sm font-semibold text-slate-700 mb-1.5">Dirección de orden</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="ex1-asc" class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition">
+                  ↑ Asc
+                </button>
+                <button type="button" id="ex1-desc" class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition">
+                  ↓ Desc
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ex1-output" class="space-y-4"></div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex1-input");
+      const btnAsc = document.getElementById("ex1-asc");
+      const btnDesc = document.getElementById("ex1-desc");
+
+      const actualizar = () => {
+        estado.ex1Input = input.value;
+        btnAsc.className = estado.ex1Orden === "Asc"
+          ? "py-2.5 px-3 rounded-xl text-sm font-semibold border bg-indigo-600 text-white border-indigo-600 shadow-sm transition"
+          : "py-2.5 px-3 rounded-xl text-sm font-semibold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition";
+        btnDesc.className = estado.ex1Orden === "Desc"
+          ? "py-2.5 px-3 rounded-xl text-sm font-semibold border bg-indigo-600 text-white border-indigo-600 shadow-sm transition"
+          : "py-2.5 px-3 rounded-xl text-sm font-semibold border bg-white text-slate-700 border-slate-300 hover:bg-slate-50 transition";
+
+        const out = document.getElementById("ex1-output");
+        const parsed = parsearListaNumeros(estado.ex1Input);
+
+        if (!parsed.valido) {
+          out.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">${escapeHtml(parsed.error)}</div>`;
+          return;
+        }
+
+        const ordenado = ordenarMatriz(parsed.numeros, estado.ex1Orden);
+
+        out.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Arreglo Original</p>
+              <div class="flex flex-wrap gap-2">
+                ${parsed.numeros.map(n => `<span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-sm font-semibold text-slate-700 shadow-sm">${n}</span>`).join("")}
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-3">Resultado Ordenado (${estado.ex1Orden})</p>
+              <div class="flex flex-wrap gap-2">
+                ${ordenado.map(n => `<span class="px-3 py-1.5 rounded-lg bg-indigo-600 font-mono text-sm font-semibold text-white shadow-sm">${n}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      input.addEventListener("input", actualizar);
+      btnAsc.addEventListener("click", () => { estado.ex1Orden = "Asc"; actualizar(); });
+      btnDesc.addEventListener("click", () => { estado.ex1Orden = "Desc"; actualizar(); });
+      actualizar();
+    }
+
+    // --- EJERCICIO 2: MARCO DE ASTERISCOS ---
+    function renderEx2(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <label for="ex2-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Escribe una frase para enmarcar en tiempo real
+            </label>
+            <input id="ex2-input" type="text" value="${escapeHtml(estado.ex2Input)}"
+              placeholder="Ej: ¿Qué te parece el reto?"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm transition" />
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-inner">
+            <div class="px-4 py-2.5 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-xs font-mono text-slate-400">consola</span>
+              </div>
+              <span id="ex2-stats" class="text-xs font-mono text-slate-500"></span>
+            </div>
+            <pre id="ex2-output" class="p-5 font-mono text-sm sm:text-base text-emerald-400 leading-relaxed overflow-x-auto"></pre>
+          </div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex2-input");
+      const output = document.getElementById("ex2-output");
+      const stats = document.getElementById("ex2-stats");
+
+      const actualizar = () => {
+        estado.ex2Input = input.value;
+        const palabras = estado.ex2Input.trim().split(/\s+/).filter(Boolean);
+        output.textContent = generarMarco(estado.ex2Input);
+        stats.textContent = `${palabras.length} ${palabras.length === 1 ? "palabra" : "palabras"}`;
+      };
+
+      input.addEventListener("input", actualizar);
+      actualizar();
+    }
+
+    // --- EJERCICIO 3: PRÓXIMOS 30 AÑOS BISIESTOS ---
+    function renderEx3(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <div class="w-full sm:w-56">
+              <label for="ex3-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Año base
+              </label>
+              <input id="ex3-input" type="number" value="${escapeHtml(estado.ex3Input)}"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-sm transition" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-year="2024" class="ex3-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">2024</button>
+              <button type="button" data-year="1999" class="ex3-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">1999 (siglo 2000)</button>
+              <button type="button" data-year="2090" class="ex3-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">2090 (salta 2100)</button>
+            </div>
+          </div>
+
+          <div id="ex3-output"></div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex3-input");
+      const output = document.getElementById("ex3-output");
+
+      const actualizar = () => {
+        estado.ex3Input = input.value;
+        const anio = parseInt(estado.ex3Input, 10);
+
+        if (Number.isNaN(anio)) {
+          output.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">Ingresa un año entero válido.</div>`;
+          return;
+        }
+
+        const lista = obtenerProximosBisiestos(anio);
+        output.innerHTML = `
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+            30 años bisiestos posteriores a ${anio}
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+            ${lista.map((yr, idx) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+                <span class="text-xs font-semibold text-slate-400">#${idx + 1}</span>
+                <span class="font-mono text-sm font-bold text-slate-800">${yr}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      };
+
+      input.addEventListener("input", actualizar);
+      container.querySelectorAll(".ex3-quick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.year;
+          actualizar();
+        });
+      });
+      actualizar();
+    }
+
+    // --- EJERCICIO 4: SEGUNDO NÚMERO MÁS GRANDE ---
+    function renderEx4(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <label for="ex4-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Listado de números (separados por comas)
+            </label>
+            <input id="ex4-input" type="text" value="${escapeHtml(estado.ex4Input)}"
+              placeholder="Ej: 10, 5, 20, 20, 8"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-sm transition" />
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" data-val="10, 5, 20, 20, 8" class="ex4-quick px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Con duplicados</button>
+              <button type="button" data-val="-10, -3, -25, -1" class="ex4-quick px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Negativos</button>
+              <button type="button" data-val="7, 7, 7" class="ex4-quick px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Todos iguales</button>
+            </div>
+          </div>
+
+          <div id="ex4-output"></div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex4-input");
+      const output = document.getElementById("ex4-output");
+
+      const actualizar = () => {
+        estado.ex4Input = input.value;
+        const parsed = parsearListaNumeros(estado.ex4Input);
+
+        if (!parsed.valido) {
+          output.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">${escapeHtml(parsed.error)}</div>`;
+          return;
+        }
+
+        const { mayor, segundo } = segundoMasGrande(parsed.numeros);
+
+        if (segundo === null) {
+          output.innerHTML = `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-start gap-3">
+              <span class="text-lg">⚠️</span>
+              <div>
+                <p class="font-semibold">No existe un segundo número más grande</p>
+                <p class="text-amber-800/90 mt-0.5">Se necesitan al menos dos valores distintos en la lista (el único valor encontrado es <span class="font-mono font-bold">${mayor}</span>).</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        output.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-indigo-600 text-white shadow-sm">
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200">Segundo más grande</p>
+              <p class="mt-1 text-3xl font-extrabold font-mono">${segundo}</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Número mayor (referencia)</p>
+              <p class="mt-1 text-3xl font-bold font-mono text-slate-700">${mayor}</p>
+            </div>
+          </div>
+        `;
+      };
+
+      input.addEventListener("input", actualizar);
+      container.querySelectorAll(".ex4-quick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.val;
+          actualizar();
+        });
+      });
+      actualizar();
+    }
+
+    // --- EJERCICIO 5: ZODÍACO CHINO ---
+    const ELEMENTO_ESTILOS = {
+      madera: { emoji: "🌳", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-800", badge: "bg-emerald-600 text-white" },
+      fuego:  { emoji: "🔥", bg: "bg-rose-50",    border: "border-rose-200",    text: "text-rose-800",    badge: "bg-rose-600 text-white" },
+      tierra: { emoji: "⛰️", bg: "bg-amber-50",   border: "border-amber-200",   text: "text-amber-800",   badge: "bg-amber-600 text-white" },
+      metal:  { emoji: "⚙️", bg: "bg-slate-100",  border: "border-slate-300",   text: "text-slate-800",   badge: "bg-slate-700 text-white" },
+      agua:   { emoji: "💧", bg: "bg-sky-50",     border: "border-sky-200",     text: "text-sky-800",     badge: "bg-sky-600 text-white" }
+    };
+
+    const ANIMAL_EMOJIS = {
+      rata: "🐀", buey: "🐂", tigre: "🐅", conejo: "🐇",
+      "dragón": "🐉", serpiente: "🐍", caballo: "🐎", oveja: "🐑",
+      mono: "🐒", gallo: "🐓", perro: "🐕", cerdo: "🐖"
+    };
+
+    function renderEx5(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <div class="w-full sm:w-52">
+              <label for="ex5-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Ingresa cualquier año
+              </label>
+              <input id="ex5-input" type="number" value="${escapeHtml(estado.ex5Input)}"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-sm transition" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-year="1984" class="ex5-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">1984 (Inicio ciclo)</button>
+              <button type="button" data-year="1983" class="ex5-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">1983 (Anterior)</button>
+              <button type="button" data-year="2024" class="ex5-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">2024</button>
+              <button type="button" data-year="2026" class="ex5-quick px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">2026</button>
+            </div>
+          </div>
+
+          <div id="ex5-output"></div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex5-input");
+      const output = document.getElementById("ex5-output");
+
+      const actualizar = () => {
+        estado.ex5Input = input.value;
+        const anio = parseInt(estado.ex5Input, 10);
+
+        if (Number.isNaN(anio)) {
+          output.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm">Ingresa un año entero válido.</div>`;
+          return;
+        }
+
+        const res = zodiacoChino(anio);
+        const est = ELEMENTO_ESTILOS[res.elemento];
+        const emojiAnimal = ANIMAL_EMOJIS[res.animal];
+        const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+        output.innerHTML = `
+          <div class="p-6 rounded-2xl border ${est.bg} ${est.border} flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-white/60 flex items-center justify-center text-4xl">
+                ${emojiAnimal}
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${est.badge} mb-1.5">
+                  ${est.emoji} Elemento ${cap(res.elemento)}
+                </span>
+                <h3 class="text-2xl font-extrabold ${est.text}">
+                  ${cap(res.elemento)} ${cap(res.animal)}
+                </h3>
+                <p class="text-xs text-slate-600 mt-0.5">Año consultado: <span class="font-mono font-bold">${anio}</span></p>
+              </div>
+            </div>
+            <div class="text-center sm:text-right bg-white/70 px-4 py-3 rounded-xl border border-white">
+              <p class="text-xs text-slate-500">Diferencia desde 1984</p>
+              <p class="font-mono text-lg font-bold text-slate-800">${anio - 1984 >= 0 ? "+" : ""}${anio - 1984} años</p>
+            </div>
+          </div>
+        `;
+      };
+
+      input.addEventListener("input", actualizar);
+      container.querySelectorAll(".ex5-quick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.year;
+          actualizar();
+        });
+      });
+      actualizar();
+    }
+
+    // --- EJERCICIO 6: NÚMEROS FALTANTES ---
+    function renderEx6(container) {
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <label for="ex6-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Array de enteros ordenado y sin repetidos (separados por comas)
+            </label>
+            <input id="ex6-input" type="text" value="${escapeHtml(estado.ex6Input)}"
+              placeholder="Ej: 1, 3, 5, 9"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-sm transition" />
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-val="1, 3, 5, 9" class="ex6-quick px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">✓ Válido (1, 3, 5, 9)</button>
+              <button type="button" data-val="10, 11, 12" class="ex6-quick px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">✓ Sin faltantes</button>
+              <button type="button" data-val="1, 3, 3, 7" class="ex6-quick px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">✕ Error: Repetidos</button>
+              <button type="button" data-val="5, 2, 8" class="ex6-quick px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">✕ Error: Desordenado</button>
+              <button type="button" data-val="1, 2.5, 4" class="ex6-quick px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">✕ Error: Decimales</button>
+            </div>
+          </div>
+
+          <div id="ex6-output"></div>
+        </div>
+      `;
+
+      const input = document.getElementById("ex6-input");
+      const output = document.getElementById("ex6-output");
+
+      const actualizar = () => {
+        estado.ex6Input = input.value;
+        const partes = estado.ex6Input.split(",").map(s => s.trim()).filter(s => s !== "");
+
+        try {
+          // Convertimos cada elemento a número (puede producir decimales o NaN, que la función validará)
+          const arr = partes.map(p => Number(p));
+          const faltantes = numerosFaltantes(arr);
+
+          if (faltantes.length === 0) {
+            output.innerHTML = `
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+                ✓ El array es válido y no falta ningún número entero entre ${arr[0]} y ${arr[arr.length - 1]}.
+              </div>
+            `;
+            return;
+          }
+
+          output.innerHTML = `
+            <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Números faltantes encontrados</p>
+                <span class="text-xs font-mono font-semibold text-indigo-600">${faltantes.length} faltantes</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${faltantes.map(n => `<span class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-mono text-sm font-semibold shadow-sm">${n}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        } catch (err) {
+          output.innerHTML = `
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
+              <span class="text-lg leading-none">⛔</span>
+              <div>
+                <p class="font-bold text-rose-900">Error de validación capturado</p>
+                <p class="mt-0.5 font-mono text-xs sm:text-sm">${escapeHtml(err.message)}</p>
+              </div>
+            </div>
+          `;
+        }
+      };
+
+      input.addEventListener("input", actualizar);
+      container.querySelectorAll(".ex6-quick").forEach(btn => {
+        btn.addEventListener("click", () => {
+          input.value = btn.dataset.val;
+          actualizar();
+        });
+      });
+      actualizar();
+    }
+
+    /* =========================================================================
+       6. INICIALIZACIÓN Y EVENTOS GLOBALES
+       ========================================================================= */
+
+    document.getElementById("tab-btn-demo").addEventListener("click", () => cambiarVista("demo"));
+    document.getElementById("tab-btn-code").addEventListener("click", () => cambiarVista("code"));
+
+    document.getElementById("btn-copy-code").addEventListener("click", () => {
+      const ex = EJERCICIOS.find(e => e.id === estado.ejercicioActivo);
+      copiarAlPortapapeles(ex.code);
+      const label = document.getElementById("copy-label");
+      label.textContent = "¡Copiado!";
+      setTimeout(() => {
+        label.textContent = "Copiar código";
+      }, 1800);
+    });
+
+    // Arrancar la aplicación
+    renderNavegacion();
+    renderEjercicioActivo();
+    cambiarVista("demo");
+  </script>
+</body>
+</html>
